@@ -1,0 +1,61 @@
+{
+  "name": "@relayweave/grids-vue",
+  "version": "0.0.0",
+  "private": false,
+  "description": "Vue 3 components for @relayweave/grids.",
+  "keywords": [
+    "dashboard",
+    "grid",
+    "vue"
+  ],
+  "homepage": "https://github.com/relayweave/gridsjs/tree/main/packages/grids-vue#readme",
+  "bugs": "https://github.com/relayweave/gridsjs/issues",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/relayweave/gridsjs.git",
+    "directory": "packages/grids-vue"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist coverage *.tgz",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "package:check": "publint && attw --pack . --profile esm-only --format ascii",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@relayweave/grids": "workspace:*",
+    "@relayweave/typescript-config": "workspace:*",
+    "happy-dom": "^21.0.4",
+    "vue": "^3.5.48"
+  },
+  "peerDependencies": {
+    "@relayweave/grids": "workspace:^",
+    "vue": ">=3.5"
+  },
+  "engines": {
+    "node": ">=20.3"
+  }
+}

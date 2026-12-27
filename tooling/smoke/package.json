@@ -1,0 +1,15 @@
+{
+  "name": "@relayweave/smoke",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Installs the packed packages into a fresh project and uses them as a consumer would.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@relayweave/typescript-config": "workspace:*",
+    "@types/node": "^26.6.1"
+  }
+}

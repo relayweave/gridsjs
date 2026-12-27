@@ -1,0 +1,134 @@
+{
+  "name": "@relayweave/grids",
+  "version": "0.0.0",
+  "private": false,
+  "description": "Composable dashboard grid: a pure layout engine, a tiny DOM core, and interactions you import only when you need them.",
+  "keywords": [
+    "dashboard",
+    "drag",
+    "grid",
+    "layout",
+    "resize",
+    "typescript"
+  ],
+  "homepage": "https://github.com/relayweave/gridsjs/tree/main/packages/grids#readme",
+  "bugs": "https://github.com/relayweave/gridsjs/issues",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/relayweave/gridsjs.git",
+    "directory": "packages/grids"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./layout": {
+      "types": "./dist/layout/index.d.ts",
+      "import": "./dist/layout/index.js"
+    },
+    "./drag": {
+      "types": "./dist/plugins/drag.d.ts",
+      "import": "./dist/plugins/drag.js"
+    },
+    "./transfer": {
+      "types": "./dist/plugins/transfer.d.ts",
+      "import": "./dist/plugins/transfer.js"
+    },
+    "./resize": {
+      "types": "./dist/plugins/resize.d.ts",
+      "import": "./dist/plugins/resize.js"
+    },
+    "./keyboard": {
+      "types": "./dist/plugins/keyboard.d.ts",
+      "import": "./dist/plugins/keyboard.js"
+    },
+    "./move": {
+      "types": "./dist/plugins/move.d.ts",
+      "import": "./dist/plugins/move.js"
+    },
+    "./responsive": {
+      "types": "./dist/plugins/responsive.d.ts",
+      "import": "./dist/plugins/responsive.js"
+    },
+    "./nested": {
+      "types": "./dist/plugins/nested.d.ts",
+      "import": "./dist/plugins/nested.js"
+    },
+    "./auto-height": {
+      "types": "./dist/plugins/auto-height.d.ts",
+      "import": "./dist/plugins/auto-height.js"
+    },
+    "./lazy": {
+      "types": "./dist/plugins/lazy.d.ts",
+      "import": "./dist/plugins/lazy.js"
+    },
+    "./print": {
+      "types": "./dist/plugins/print.d.ts",
+      "import": "./dist/plugins/print.js"
+    },
+    "./defer": {
+      "types": "./dist/plugins/defer.d.ts",
+      "import": "./dist/plugins/defer.js"
+    },
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "import": "./dist/dom.js"
+    },
+    "./adapter": {
+      "types": "./dist/adapter.d.ts",
+      "import": "./dist/adapter.js"
+    },
+    "./persistence": {
+      "types": "./dist/persistence/index.d.ts",
+      "import": "./dist/persistence/index.js"
+    },
+    "./store": {
+      "types": "./dist/store.d.ts",
+      "import": "./dist/store.js"
+    },
+    "./styles.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./print.css": {
+      "types": "./dist/print.css.d.ts",
+      "default": "./dist/print.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/assets.mjs",
+    "clean": "rm -rf dist coverage *.tgz",
+    "dev": "node scripts/dev.mjs",
+    "package:check": "publint && attw --pack . --profile esm-only --format ascii --exclude-entrypoints styles.css print.css",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@relayweave/typescript-config": "workspace:*",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "zod": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=20.3"
+  }
+}

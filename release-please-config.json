@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "node",
+  "group-pull-request-title-pattern": "chore(release): release ${branch}",
+  "include-component-in-tag": true,
+  "include-v-in-tag": true,
+  "separate-pull-requests": false,
+  "draft-pull-request": false,
+  "bump-minor-pre-major": true,
+  "plugins": [
+    {
+      "type": "node-workspace",
+      "updatePeerDependencies": true
+    }
+  ],
+  "packages": {
+    "packages/grids": {
+      "component": "grids",
+      "package-name": "@relayweave/grids"
+    },
+    "packages/grids-react": {
+      "component": "grids-react",
+      "package-name": "@relayweave/grids-react"
+    },
+    "packages/grids-vue": {
+      "component": "grids-vue",
+      "package-name": "@relayweave/grids-vue"
+    },
+    "packages/grids-svelte": {
+      "component": "grids-svelte",
+      "package-name": "@relayweave/grids-svelte"
+    }
+  }
+}

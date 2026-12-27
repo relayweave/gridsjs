@@ -1,0 +1,77 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "check": {
+      "dependsOn": [
+        "//#lint",
+        "//#format",
+        "typecheck",
+        "test",
+        "build",
+        "package:check"
+      ]
+    },
+    "clean": {
+      "cache": false
+    },
+    "dev": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
+    },
+    "//#lint": {
+      "inputs": [
+        ".oxlintrc.json",
+        "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,svelte}",
+        "!**/node_modules/**",
+        "!**/.turbo/**",
+        "!**/dist/**",
+        "!**/coverage/**",
+        "!**/.vitest/**",
+        "!**/test-results/**",
+        "!**/playwright-report/**"
+      ]
+    },
+    "//#format": {
+      "inputs": [
+        ".oxfmtrc.json",
+        "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,css,html,json,jsonc,md,yaml,yml}",
+        "!**/node_modules/**",
+        "!**/.turbo/**",
+        "!**/dist/**",
+        "!**/coverage/**",
+        "!**/.vitest/**",
+        "!**/test-results/**",
+        "!**/playwright-report/**",
+        "!**/CHANGELOG.md",
+        "!pnpm-lock.yaml"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "dependsOn": ["build"]
+    },
+    "@relayweave/grids#test": {
+      "dependsOn": [
+        "build",
+        "@relayweave/grids-react#build",
+        "@relayweave/grids-vue#build",
+        "@relayweave/grids-svelte#build"
+      ]
+    },
+    "package:check": {
+      "dependsOn": ["build"]
+    },
+    "test:e2e": {
+      "dependsOn": ["^build"],
+      "cache": false
+    }
+  }
+}

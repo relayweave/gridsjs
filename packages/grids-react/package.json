@@ -1,0 +1,65 @@
+{
+  "name": "@relayweave/grids-react",
+  "version": "0.0.0",
+  "private": false,
+  "description": "React components for @relayweave/grids.",
+  "keywords": [
+    "dashboard",
+    "grid",
+    "react"
+  ],
+  "homepage": "https://github.com/relayweave/gridsjs/tree/main/packages/grids-react#readme",
+  "bugs": "https://github.com/relayweave/gridsjs/issues",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/relayweave/gridsjs.git",
+    "directory": "packages/grids-react"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist coverage *.tgz",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "package:check": "publint && attw --pack . --profile esm-only --format ascii",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@relayweave/grids": "workspace:*",
+    "@relayweave/typescript-config": "workspace:*",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.2.0",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "peerDependencies": {
+    "@relayweave/grids": "workspace:^",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "engines": {
+    "node": ">=20.3"
+  }
+}

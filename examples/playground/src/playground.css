@@ -1,0 +1,169 @@
+:root {
+  --paper: #eef1ec;
+  --card: #fbfcf9;
+  --ink: #17211c;
+  --quiet: #55625b;
+  --line: #c9d1c8;
+  --signal: #0b6e4f;
+  --radius: 4px;
+  --space: 12px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121815;
+    --card: #1b2420;
+    --ink: #e6ece7;
+    --quiet: #9dada4;
+    --line: #33403a;
+    --signal: #5fd0a5;
+
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.5 "Avenir Next",
+    "Segoe UI",
+    sans-serif;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space) calc(var(--space) * 2);
+  align-items: baseline;
+  padding: var(--space) calc(var(--space) * 2);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar nav {
+  display: flex;
+  gap: var(--space);
+}
+
+a {
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+a:hover,
+a[aria-current] {
+  color: var(--signal);
+}
+
+a[aria-current] {
+  box-shadow: 0 2px 0 var(--signal);
+}
+
+main {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+  padding: calc(var(--space) * 2);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  align-items: center;
+}
+
+button,
+select {
+  min-height: 36px;
+  padding: 0 var(--space);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button:hover:enabled {
+  border-color: var(--signal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.chip,
+.bin {
+  padding: 8px var(--space);
+  border: 1px dashed var(--quiet);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.chip {
+  background: var(--card);
+  cursor: grab;
+}
+
+.bin[data-rg-over] {
+  border-style: solid;
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.rg-grid {
+  --rg-placeholder: color-mix(in srgb, var(--signal) 16%, transparent);
+
+  min-height: 80px;
+}
+
+.rg-content {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.rg-item[data-rg-lifted] > .rg-content {
+  border-color: var(--signal);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+}
+
+.rg-content:has(> .rg-nested) {
+  padding: 10px;
+}
+
+.widget {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: var(--space);
+}
+
+.widget h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.widget p {
+  margin: 0;
+  color: var(--quiet);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: calc(var(--space) * 2);
+}

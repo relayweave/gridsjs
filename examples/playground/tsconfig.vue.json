@@ -1,0 +1,10 @@
+{
+  "extends": "@relayweave/typescript-config/base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "declaration": false,
+    "declarationMap": false
+  },
+  "include": ["src/vue", "src/demo-items.ts"]
+}

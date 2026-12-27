@@ -1,0 +1,53 @@
+# Keeps GitHub Actions SHA pins and npm dependencies current. Dependabot bumps
+# both a pinned action SHA and its `# vX.Y.Z` comment together, and opens a PR
+# for review.
+#
+# Dependabot supports pnpm lockfiles (pnpm-lock.yaml), so npm-package updates
+# are automated here rather than done by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Let a release age before bumping to it. A freshly published action is a
+    # real supply-chain risk (a compromised tag is usually caught within days),
+    # so we wait even though actions are SHA-pinned and not subject to the pnpm
+    # registry policy below. The github-actions ecosystem only supports
+    # `default-days` — the semver-* granularity is npm-only.
+    cooldown:
+      default-days: 7
+    groups:
+      # One combined PR per week for all action bumps, rather than one each.
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      # Produces "chore(deps): bump ..." — valid Conventional Commit that
+      # passes this repo's commitlint (chore type + deps scope are allowed).
+      prefix: chore
+      include: scope
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait until a release has aged past the registry's `minimumReleaseAge`
+    # supply-chain window before opening a PR. Without this, Dependabot bumps
+    # pnpm-lock.yaml to a just-published version and CI's
+    # `pnpm install --frozen-lockfile` rejects it with
+    # ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION. Keep these days >= that window
+    # (currently ~1 day; raise them if the policy is widened).
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 3
+    groups:
+      # One combined PR per week for all npm bumps, rather than one each.
+      npm:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: chore
+      include: scope

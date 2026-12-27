@@ -1,0 +1,303 @@
+/*
+ * Item cells do not inherit: moving an item must not restyle everything inside
+ * it. Registered in light DOM; in shadow roots they fall back to inheriting.
+ */
+@property --rg-x {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --rg-y {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --rg-w {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --rg-h {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@layer relayweave-grids {
+  .rg-grid {
+    --rg-row-pitch: calc(var(--rg-row-height, 0px) + var(--rg-row-gap, 0px));
+
+    position: relative;
+    /* Set by server rendering, until the grid takes over. */
+    height: var(--rg-reserved, auto);
+  }
+
+  .rg-grid[data-live] {
+    /* So that a border does not eat into the last row. */
+    box-sizing: content-box;
+    height: calc(
+      var(--rg-rows, 0) * var(--rg-row-pitch) - var(--rg-row-gap, 0px)
+    );
+  }
+
+  .rg-grid[data-fill] {
+    box-sizing: border-box;
+    height: 100%;
+  }
+
+  .rg-probe {
+    position: absolute;
+    inset: 0 0 auto;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .rg-grid[data-fill] > .rg-probe {
+    bottom: 0;
+  }
+
+  .rg-item,
+  .rg-placeholder {
+    --rg-column-pitch: calc(
+      (100% + var(--rg-column-gap, 0px)) / var(--rg-columns)
+    );
+
+    position: absolute;
+    box-sizing: border-box;
+    inset-block-start: calc(var(--rg-y) * var(--rg-row-pitch));
+    inset-inline-start: calc(var(--rg-x) * var(--rg-column-pitch));
+    width: calc(
+      var(--rg-w) * var(--rg-column-pitch) - var(--rg-column-gap, 0px)
+    );
+    height: calc(var(--rg-h) * var(--rg-row-pitch) - var(--rg-row-gap, 0px));
+  }
+
+  .rg-item {
+    /* Undo the UA popover sheet, which applies while an item is in the top layer. */
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
+    color: inherit;
+  }
+
+  .rg-content {
+    box-sizing: border-box;
+    height: 100%;
+    overflow: auto;
+  }
+
+  .rg-placeholder {
+    border: 1px dashed currentColor;
+    border-radius: var(--rg-placeholder-radius, 6px);
+    background: var(
+      --rg-placeholder,
+      color-mix(in srgb, currentColor 10%, transparent)
+    );
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* Dragging */
+
+  .rg-grid[data-active="drag"],
+  .rg-grid[data-active="drag"] .rg-item {
+    cursor: grabbing;
+  }
+
+  .rg-grid[data-draggable] > .rg-item:not([data-fixed]) {
+    cursor: grab;
+  }
+
+  .rg-grid[data-draggable] > .rg-item {
+    -webkit-touch-callout: none;
+  }
+
+  [data-rg-lifted] {
+    position: fixed;
+    z-index: 2147483647;
+    margin: 0;
+    inset: auto;
+    pointer-events: none;
+    transform-origin: 0 0;
+    user-select: none;
+    will-change: translate;
+  }
+
+  /* Undo the UA popover sheet for what only holds a copy of something else. */
+  [data-rg-ghost] {
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
+    color: inherit;
+  }
+
+  [data-rg-leaving] {
+    opacity: 0.4;
+  }
+
+  /* The item is over a grid inside this one, and will not land here. */
+  .rg-grid[data-rg-held] > .rg-placeholder {
+    visibility: hidden;
+  }
+
+  .rg-item[data-rg-combine] > .rg-content {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* Resizing */
+
+  .rg-item[data-rg-resizing] {
+    z-index: 1;
+    user-select: none;
+  }
+
+  .rg-handle {
+    --rg-handle: 14px;
+
+    position: absolute;
+    z-index: 1;
+    touch-action: none;
+    opacity: 0;
+    transition: opacity 120ms;
+  }
+
+  .rg-item:hover > .rg-handle,
+  .rg-item:focus-within > .rg-handle,
+  .rg-item[data-rg-resizing] > .rg-handle {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .rg-handle {
+      --rg-handle: 24px;
+
+      opacity: 1;
+    }
+  }
+
+  .rg-grid[data-readonly] > .rg-item > .rg-handle {
+    display: none;
+  }
+
+  .rg-handle[data-grid-resize="n"],
+  .rg-handle[data-grid-resize="s"] {
+    inset-inline: 0;
+    height: calc(var(--rg-handle) / 2);
+    cursor: ns-resize;
+  }
+
+  .rg-handle[data-grid-resize="e"],
+  .rg-handle[data-grid-resize="w"] {
+    inset-block: 0;
+    width: calc(var(--rg-handle) / 2);
+    cursor: ew-resize;
+  }
+
+  .rg-handle:is(
+    [data-grid-resize="nw"],
+    [data-grid-resize="ne"],
+    [data-grid-resize="sw"],
+    [data-grid-resize="se"]
+  ) {
+    z-index: 2;
+    width: var(--rg-handle);
+    height: var(--rg-handle);
+  }
+
+  .rg-handle[data-grid-resize^="n"] {
+    top: 0;
+  }
+
+  .rg-handle[data-grid-resize^="s"] {
+    bottom: 0;
+  }
+
+  .rg-handle[data-grid-resize$="e"] {
+    right: 0;
+  }
+
+  .rg-handle[data-grid-resize$="w"] {
+    left: 0;
+  }
+
+  .rg-handle[data-grid-resize="nw"],
+  .rg-handle[data-grid-resize="se"] {
+    cursor: nwse-resize;
+  }
+
+  .rg-handle[data-grid-resize="ne"],
+  .rg-handle[data-grid-resize="sw"] {
+    cursor: nesw-resize;
+  }
+
+  /* Drawn as backgrounds: a reset that zeroes borders must not hide the grip. */
+  .rg-handle[data-grid-resize="se"]::after,
+  .rg-handle[data-grid-resize="sw"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 3px 3px auto;
+    box-sizing: border-box;
+    width: 8px;
+    height: 8px;
+    background:
+      linear-gradient(currentColor, currentColor) right / 2px 100% no-repeat,
+      linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
+    opacity: 0.6;
+  }
+
+  .rg-handle[data-grid-resize="sw"]::after {
+    inset: auto auto 3px 3px;
+    background:
+      linear-gradient(currentColor, currentColor) left / 2px 100% no-repeat,
+      linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
+  }
+
+  /* Keyboard */
+
+  .rg-item:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .rg-item[data-rg-grabbed] {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* Colours collapse here, so the picked-up item differs by line style. */
+  @media (forced-colors: active) {
+    .rg-item[data-rg-grabbed] {
+      outline-style: double;
+      outline-width: 4px;
+    }
+  }
+
+  .rg-announcer {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Nested grids and content-sized items */
+
+  .rg-nested {
+    min-height: 100%;
+  }
+
+  /*
+   * Content keeps to its cell and scrolls when the item is capped. While it is
+   * measured it takes its natural height, which an inline style of the page's own
+   * still outranks.
+   */
+  .rg-item[data-rg-measuring] > .rg-content {
+    height: auto;
+    min-height: 0;
+  }
+}

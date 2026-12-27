@@ -1,0 +1,26 @@
+# Local Git hooks. CI remains authoritative — hooks can be bypassed.
+# Installed automatically by the root `prepare` script (`lefthook install`).
+
+pre-commit:
+  commands:
+    format:
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,css,html,json,jsonc,yaml,yml,md}"
+      run: pnpm exec oxfmt --write {staged_files}
+      stage_fixed: true
+    lint-fix:
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue,svelte}"
+      run: pnpm exec oxlint --fix {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+
+# Lighter than a full `check`: skips the expensive build + package:check so the
+# push stays fast. CI runs the authoritative package:check.
+pre-push:
+  parallel: true
+  commands:
+    verify:
+      run: pnpm run verify:affected

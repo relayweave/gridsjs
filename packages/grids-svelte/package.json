@@ -1,0 +1,66 @@
+{
+  "name": "@relayweave/grids-svelte",
+  "version": "0.0.0",
+  "private": false,
+  "description": "Svelte 5 components for @relayweave/grids.",
+  "keywords": [
+    "dashboard",
+    "grid",
+    "svelte"
+  ],
+  "homepage": "https://github.com/relayweave/gridsjs/tree/main/packages/grids-svelte#readme",
+  "bugs": "https://github.com/relayweave/gridsjs/issues",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/relayweave/gridsjs.git",
+    "directory": "packages/grids-svelte"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/types/index.d.ts",
+  "svelte": "./dist/src/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "svelte": "./dist/src/index.js",
+      "default": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "svelte-package -i src -o dist",
+    "clean": "rm -rf dist coverage .svelte-kit *.tgz",
+    "dev": "svelte-package -i src -o dist --watch",
+    "package:check": "publint",
+    "test": "vitest run",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "devDependencies": {
+    "@relayweave/grids": "workspace:*",
+    "@relayweave/typescript-config": "workspace:*",
+    "@sveltejs/package": "^4.0.1",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "happy-dom": "^21.0.4",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "vite": "^8.4.6"
+  },
+  "peerDependencies": {
+    "@relayweave/grids": "workspace:^",
+    "svelte": "^5.29.0"
+  },
+  "engines": {
+    "node": ">=20.3"
+  }
+}

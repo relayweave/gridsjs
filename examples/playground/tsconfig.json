@@ -1,0 +1,16 @@
+{
+  "extends": "@relayweave/typescript-config/base.json",
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper"
+    }
+  ],
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["node", "svelte", "vite/client"],
+    "declaration": false,
+    "declarationMap": false
+  },
+  "include": ["src", "e2e", "*.ts"]
+}
