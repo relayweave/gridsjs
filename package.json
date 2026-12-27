@@ -28,7 +28,7 @@
     "@arethetypeswrong/cli": "^0.18.5",
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
-    "@stylistic/eslint-plugin": "^6.1.0",
+    "@stylistic/eslint-plugin": "^6.1.1",
     "@types/node": "^26.6.1",
     "lefthook": "^2.1.14",
     "oxfmt": "^0.83.0",
