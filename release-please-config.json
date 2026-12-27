@@ -11,7 +11,13 @@
   "plugins": [
     {
       "type": "node-workspace",
-      "updatePeerDependencies": true
+      "updatePeerDependencies": true,
+      "merge": false
+    },
+    {
+      "type": "linked-versions",
+      "groupName": "grids",
+      "components": ["grids", "grids-react", "grids-vue", "grids-svelte"]
     }
   ],
   "packages": {
