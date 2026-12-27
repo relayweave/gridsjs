@@ -3,6 +3,10 @@
 Draggable, resizable dashboard layouts. The core is under 12 kB gzipped; every
 interaction is a separate import.
 
+Using a framework? There are components for [React](https://www.npmjs.com/package/@relayweave/grids-react),
+[Vue](https://www.npmjs.com/package/@relayweave/grids-vue) and
+[Svelte](https://www.npmjs.com/package/@relayweave/grids-svelte).
+
 ## Install
 
 ```bash
