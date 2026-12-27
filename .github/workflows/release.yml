@@ -28,15 +28,16 @@ jobs:
           manifest-file: .release-please-manifest.json
           token: ${{ secrets.GITHUB_TOKEN }}
 
-  publish:
-    name: Publish to npm
+  stage:
+    name: Stage on npm
     needs: release-please
     if: needs.release-please.outputs.releases_created == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
-      # Signs the provenance that ties each package to this run.
+      # npm trusts this workflow by its identity, so there is no token to store
+      # or leak. It also signs the provenance that ties each package to this run.
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,14 +49,11 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
 
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm exec turbo run build package:check --filter="./packages/*"
 
-      # Publishes in dependency order and skips versions that are already on npm,
-      # so a run that failed halfway can simply be started again.
-      - run: pnpm --recursive --filter "./packages/*" publish --provenance --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # npm lets this workflow stage a version, never publish one: a maintainer
+      # approves it with two-factor authentication before anyone can install it.
+      - run: pnpm stage publish --recursive --filter "./packages/*" --no-git-checks
