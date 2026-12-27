@@ -1,6 +1,6 @@
 # @relayweave/grids-react
 
-React 19 components for [`@relayweave/grids`](../grids/README.md).
+React 19 components for [`@relayweave/grids`](https://github.com/relayweave/gridsjs/blob/main/packages/grids/README.md).
 
 ```bash
 pnpm add @relayweave/grids @relayweave/grids-react
@@ -118,7 +118,7 @@ export function Page({ userId }: { userId: string }) {
 }
 ```
 
-[Saving layouts](../grids/README.md#saving-layouts) covers the store, metadata,
+[Saving layouts](https://github.com/relayweave/gridsjs/blob/main/packages/grids/README.md#saving-layouts) covers the store, metadata,
 retries and conflicts. Changing `persistence` without a `key` opens the other
 layout: what is stored under its key, or the grid's starting layout when nothing
 is. Whatever was on screen is not copied across.
