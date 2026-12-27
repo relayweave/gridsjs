@@ -342,9 +342,62 @@ the result depends on where the item is, not on the path it took.
 
 ## Styling
 
-Style `.rg-content` for widgets. Library styles sit in the
-`relayweave-grids` cascade layer, so any unlayered rule of yours wins.
-`--rg-placeholder` and `--rg-placeholder-radius` theme the drop preview.
+Your widgets are yours: style them as you would anywhere, and `.rg-content` for the
+box they sit in. For what the grid draws itself, set variables on `.rg-grid` or
+anything around it:
+
+```css
+.rg-grid {
+  --rg-radius: 12px;
+  --rg-focus-ring: 2px solid hotpink;
+}
+```
+
+| Variable                  | Default                          | Themes                                                                |
+| ------------------------- | -------------------------------- | --------------------------------------------------------------------- |
+| `--rg-radius`             | `0px`                            | Corners of items, their content and the drop preview. One length      |
+| `--rg-focus-ring`         | `2px solid`, text colour         | The focused item, and one that a drop would combine with              |
+| `--rg-handle-size`        | `14px`                           | Room to grab a resize handle; never less than `24px` on touch screens |
+| `--rg-handle-color`       | Text colour at 60%               | The grip in the bottom corners                                        |
+| `--rg-placeholder`        | Text colour at 6%                | Background of the drop preview                                        |
+| `--rg-placeholder-border` | `1px dashed`, text colour at 60% | Border of the drop preview                                            |
+| `--rg-placeholder-radius` | `--rg-radius`, or `6px`          | Corners of the drop preview alone                                     |
+
+For anything else, use the classes `.rg-grid`, `.rg-item`, `.rg-content`,
+`.rg-handle` and `.rg-placeholder`, together with the state they are in:
+
+| Attribute          | On          | While                                                        |
+| ------------------ | ----------- | ------------------------------------------------------------ |
+| `data-active`      | `.rg-grid`  | An item is on the move: `"drag"`, `"resize"` or `"keyboard"` |
+| `data-readonly`    | `.rg-grid`  | The grid is read-only                                        |
+| `data-rg-lifted`   | `.rg-item`  | It follows the pointer                                       |
+| `data-rg-leaving`  | `.rg-item`  | Letting go would remove it                                   |
+| `data-rg-combine`  | `.rg-item`  | Letting go would combine the dragged item with this one      |
+| `data-rg-resizing` | `.rg-item`  | It is being resized                                          |
+| `data-rg-grabbed`  | `.rg-item`  | It is picked up with the keyboard                            |
+| `data-rg-over`     | A drop zone | An item it accepts is over it                                |
+
+```css
+.rg-item[data-rg-lifted] > .rg-content {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+}
+```
+
+Leave position, size, margin and `translate` of `.rg-item` and `.rg-placeholder` to
+the grid, along with the height and padding of `.rg-grid`. The other `--rg-`
+variables are how it does that.
+
+### Tailwind and other layers
+
+Library styles sit in the `relayweave-grids` cascade layer, so any rule of yours
+outside a layer wins. If your own styles use layers too, say where the grid's
+belong. For Tailwind 4 that is after its reset and before its utilities:
+
+```css
+@layer theme, base, relayweave-grids, components, utilities;
+@import "tailwindcss";
+@import "@relayweave/grids/styles.css";
+```
 
 ## Existing markup
 

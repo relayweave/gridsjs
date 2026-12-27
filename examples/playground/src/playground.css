@@ -125,7 +125,7 @@ button:hover:enabled {
 }
 
 .rg-grid {
-  --rg-placeholder: color-mix(in srgb, var(--signal) 16%, transparent);
+  --rg-placeholder: color-mix(in srgb, var(--signal) 10%, transparent);
 
   min-height: 80px;
 }

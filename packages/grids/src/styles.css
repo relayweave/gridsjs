@@ -82,6 +82,11 @@
     color: inherit;
   }
 
+  .rg-item,
+  .rg-content {
+    border-radius: var(--rg-radius, 0px);
+  }
+
   .rg-content {
     box-sizing: border-box;
     height: 100%;
@@ -89,13 +94,15 @@
   }
 
   .rg-placeholder {
-    border: 1px dashed currentColor;
-    border-radius: var(--rg-placeholder-radius, 6px);
+    border: var(
+      --rg-placeholder-border,
+      1px dashed color-mix(in srgb, currentColor 60%, transparent)
+    );
+    border-radius: var(--rg-placeholder-radius, var(--rg-radius, 6px));
     background: var(
       --rg-placeholder,
-      color-mix(in srgb, currentColor 10%, transparent)
+      color-mix(in srgb, currentColor 6%, transparent)
     );
-    opacity: 0.6;
     pointer-events: none;
   }
 
@@ -144,7 +151,7 @@
   }
 
   .rg-item[data-rg-combine] > .rg-content {
-    outline: 2px solid currentColor;
+    outline: var(--rg-focus-ring, 2px solid currentColor);
     outline-offset: 2px;
   }
 
@@ -156,7 +163,7 @@
   }
 
   .rg-handle {
-    --rg-handle: 14px;
+    --rg-grip: var(--rg-handle-size, 14px);
 
     position: absolute;
     z-index: 1;
@@ -173,7 +180,8 @@
 
   @media (hover: none) {
     .rg-handle {
-      --rg-handle: 24px;
+      /* Fingers need the room, however small the handle is for a mouse. */
+      --rg-grip: max(24px, var(--rg-handle-size, 24px));
 
       opacity: 1;
     }
@@ -186,14 +194,14 @@
   .rg-handle[data-grid-resize="n"],
   .rg-handle[data-grid-resize="s"] {
     inset-inline: 0;
-    height: calc(var(--rg-handle) / 2);
+    height: calc(var(--rg-grip) / 2);
     cursor: ns-resize;
   }
 
   .rg-handle[data-grid-resize="e"],
   .rg-handle[data-grid-resize="w"] {
     inset-block: 0;
-    width: calc(var(--rg-handle) / 2);
+    width: calc(var(--rg-grip) / 2);
     cursor: ew-resize;
   }
 
@@ -204,8 +212,8 @@
     [data-grid-resize="se"]
   ) {
     z-index: 2;
-    width: var(--rg-handle);
-    height: var(--rg-handle);
+    width: var(--rg-grip);
+    height: var(--rg-grip);
   }
 
   .rg-handle[data-grid-resize^="n"] {
@@ -237,43 +245,47 @@
   /* Drawn as backgrounds: a reset that zeroes borders must not hide the grip. */
   .rg-handle[data-grid-resize="se"]::after,
   .rg-handle[data-grid-resize="sw"]::after {
+    --rg-ink: var(
+      --rg-handle-color,
+      color-mix(in srgb, currentColor 60%, transparent)
+    );
+
+    /* How far a rounded corner cuts in, so that the grip stays inside it. */
+    --rg-tuck: max(3px, var(--rg-radius, 0px) * 0.4);
+
     content: "";
     position: absolute;
-    inset: auto 3px 3px auto;
+    inset: auto var(--rg-tuck) var(--rg-tuck) auto;
     box-sizing: border-box;
     width: 8px;
     height: 8px;
+    /* The strokes meet without overlapping, or a see-through colour would show. */
     background:
-      linear-gradient(currentColor, currentColor) right / 2px 100% no-repeat,
-      linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
-    opacity: 0.6;
+      linear-gradient(var(--rg-ink), var(--rg-ink)) right / 2px 100% no-repeat,
+      linear-gradient(var(--rg-ink), var(--rg-ink)) left bottom /
+        calc(100% - 2px) 2px no-repeat;
   }
 
   .rg-handle[data-grid-resize="sw"]::after {
-    inset: auto auto 3px 3px;
+    inset: auto auto var(--rg-tuck) var(--rg-tuck);
     background:
-      linear-gradient(currentColor, currentColor) left / 2px 100% no-repeat,
-      linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
+      linear-gradient(var(--rg-ink), var(--rg-ink)) left / 2px 100% no-repeat,
+      linear-gradient(var(--rg-ink), var(--rg-ink)) right bottom /
+        calc(100% - 2px) 2px no-repeat;
   }
 
   /* Keyboard */
 
-  .rg-item:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-  }
-
+  .rg-item:focus-visible,
   .rg-item[data-rg-grabbed] {
-    outline: 3px solid currentColor;
+    outline: var(--rg-focus-ring, 2px solid currentColor);
     outline-offset: 2px;
   }
 
-  /* Colours collapse here, so the picked-up item differs by line style. */
-  @media (forced-colors: active) {
-    .rg-item[data-rg-grabbed] {
-      outline-style: double;
-      outline-width: 4px;
-    }
+  /* Differs by line style, which survives any ring colour and forced colours. */
+  .rg-item[data-rg-grabbed] {
+    outline-style: double;
+    outline-width: 4px;
   }
 
   .rg-announcer {
