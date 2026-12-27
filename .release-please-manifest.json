@@ -1,6 +1,6 @@
 {
-  "packages/grids": "0.1.0",
-  "packages/grids-react": "0.1.0",
-  "packages/grids-vue": "0.1.0",
-  "packages/grids-svelte": "0.1.0"
+  "packages/grids": "0.1.1",
+  "packages/grids-react": "0.1.1",
+  "packages/grids-vue": "0.1.1",
+  "packages/grids-svelte": "0.1.1"
 }
