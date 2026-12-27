@@ -1,6 +1,6 @@
 {
   "name": "@relayweave/grids",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": false,
   "description": "Composable dashboard grid: a pure layout engine, a tiny DOM core, and interactions you import only when you need them.",
   "keywords": [

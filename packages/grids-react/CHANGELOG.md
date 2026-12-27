@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0](https://github.com/relayweave/gridsjs/compare/grids-react-v0.1.1...grids-react-v0.2.0) (2026-12-27)
+
+
+### Miscellaneous Chores
+
+* **grids-react:** Synchronize grids versions
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @relayweave/grids bumped to 0.2.0
+  * peerDependencies
+    * @relayweave/grids bumped to 0.2.0
+
 ## [0.1.1](https://github.com/relayweave/gridsjs/compare/grids-react-v0.1.0...grids-react-v0.1.1) (2026-12-27)
 
 

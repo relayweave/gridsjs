@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0](https://github.com/relayweave/gridsjs/compare/grids-svelte-v0.1.1...grids-svelte-v0.2.0) (2026-12-27)
+
+
+### Miscellaneous Chores
+
+* **grids-svelte:** Synchronize grids versions
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @relayweave/grids bumped to 0.2.0
+  * peerDependencies
+    * @relayweave/grids bumped to 0.2.0
+
 ## [0.1.1](https://github.com/relayweave/gridsjs/compare/grids-svelte-v0.1.0...grids-svelte-v0.1.1) (2026-12-27)
 
 
