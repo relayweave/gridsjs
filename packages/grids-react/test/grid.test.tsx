@@ -213,7 +213,7 @@ it("loads, saves and switches stored layouts, in StrictMode", async () => {
         rows.has(key) ? { record: JSON.parse(rows.get(key)!) } : undefined,
     },
   })
-  const open = (key: string) => persist({ store, key, debounce: 5 })
+  const open = (key: string) => persist({ store, key })
 
   const home = open("home")
 
