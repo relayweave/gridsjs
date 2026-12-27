@@ -9,4 +9,4 @@ pnpm --filter @relayweave/grids-playground test:e2e
 ```
 
 `lab.html` is a blank page with the whole library on `window.lab`. The tests build
-their scenarios there.
+their scenarios there. `tailwind.html` is the same page under Tailwind's reset.

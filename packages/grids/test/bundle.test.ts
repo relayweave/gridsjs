@@ -230,7 +230,7 @@ describe("bundle size", () => {
 describe("stylesheets", () => {
   // Provisional, like the adapters.
   it.each([
-    ["styles.css", 1300],
+    ["styles.css", 1400],
     ["print.css", 520],
   ])("%s stays within budget", async (file, limit) => {
     const outputs = await bundle(`import "@relayweave/grids/${file}"`)

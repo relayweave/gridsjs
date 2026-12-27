@@ -56,7 +56,7 @@ Relayweave Grids keeps the core small and makes everything else a plugin you imp
 - ⌨️ **Not only for the mouse**: touch and pen, keyboard editing with screen reader announcements, and the same moves as plain functions for menus.
 - 📱 **One layout per width**: arrangements at each column count are remembered, so a phone never overwrites the desktop.
 - 💾 **Saving built in**: debounced autosave, offline drafts, retries and conflict detection against your own backend.
-- 🎨 **Yours to style**: library styles sit in a cascade layer, so your ordinary CSS wins.
+- 🎨 **Yours to style**: a handful of CSS variables, and a cascade layer that lets your own CSS and Tailwind win.
 
 ## Quick start
 

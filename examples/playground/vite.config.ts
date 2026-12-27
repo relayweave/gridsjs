@@ -45,6 +45,7 @@ export default defineConfig({
         "vue.html",
         "svelte.html",
         "lab.html",
+        "tailwind.html",
       ],
     },
   },

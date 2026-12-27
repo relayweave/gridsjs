@@ -5,8 +5,8 @@ export type Cells = Record<string, number[]>
 export type Point = readonly [x: number, y: number]
 
 /** Open the lab with the page scrolled to the top and a 1200px wide host. */
-export async function openLab(page: Page): Promise<void> {
-  await page.goto("/lab.html")
+export async function openLab(page: Page, path = "/lab.html"): Promise<void> {
+  await page.goto(path)
   await page.waitForFunction(() => "lab" in globalThis)
   await page.evaluate(() => {
     const host = document.createElement("div")
