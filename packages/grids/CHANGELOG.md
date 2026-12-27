@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/relayweave/gridsjs/compare/grids-v0.1.1...grids-v0.2.0) (2026-12-27)
+
+
+### Features
+
+* theme the grid with CSS variables ([#9](https://github.com/relayweave/gridsjs/issues/9)) ([cde0a1f](https://github.com/relayweave/gridsjs/commit/cde0a1f7ee56057565e4c0319f52c6045580f6b9))
+
 ## [0.1.1](https://github.com/relayweave/gridsjs/compare/grids-v0.1.0...grids-v0.1.1) (2026-12-27)
 
 
