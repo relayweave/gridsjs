@@ -49,9 +49,6 @@ Relayweave Grids keeps the core small and makes everything else a plugin you imp
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-> [!NOTE]
-> The first npm release is on its way. Until then, [run it from source](#working-on-it).
-
 ## Why Relayweave Grids
 
 - 📦 **Pay for what you use**: no runtime dependencies, and size limits that are checked by the test suite.
